@@ -50,7 +50,7 @@ const LEVELS = [
 const MAX_XP = QUESTS.reduce((sum, q) => sum + q.xp, 0);
 const STORE_KEY = 'hf-portfolio-quests-v1';
 const GAME_KEY = 'hf-portfolio-game-mode';
-let gameOn = true;
+let gameOn = false;
 
 const store = {
   load() {
@@ -179,7 +179,7 @@ function setupSectionQuests() {
 
 function setupGameSwitch() {
   const sw = $('#game-switch');
-  try { gameOn = localStorage.getItem(GAME_KEY) !== 'off'; } catch (e) { gameOn = true; }
+  try { gameOn = localStorage.getItem(GAME_KEY) === 'on'; } catch (e) { gameOn = false; }
 
   const apply = () => {
     document.body.classList.toggle('game-off', !gameOn);
