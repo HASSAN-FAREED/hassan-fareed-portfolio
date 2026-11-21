@@ -27,7 +27,7 @@ const QUESTS = [
   { id: 'briefing', name: 'Mission briefing', hint: 'Scroll past the opening section', xp: 25 },
   { id: 'map', name: 'Map reader', hint: 'Select a lane on the workflow map', xp: 50 },
   { id: 'results', name: 'Show me the numbers', hint: 'Reach the results section', xp: 25 },
-  { id: 'playbook', name: 'Playbook reader', hint: 'Reach the Agile and data-first approach', xp: 25 },
+  { id: 'playbook', name: 'Playbook reader', hint: 'Reach the engagement playbook', xp: 25 },
   { id: 'suite', name: 'Suite opener', hint: 'Open a business function automation suite', xp: 50 },
   { id: 'suites', name: 'Whole organisation', hint: 'Open all seven automation suites', xp: 75 },
   { id: 'domain', name: 'Domain scout', hint: 'Open an industry domain', xp: 50 },
@@ -50,7 +50,7 @@ const LEVELS = [
 const MAX_XP = QUESTS.reduce((sum, q) => sum + q.xp, 0);
 const STORE_KEY = 'hf-portfolio-quests-v1';
 const GAME_KEY = 'hf-portfolio-game-mode';
-let gameOn = false;
+let gameOn = true;
 
 const store = {
   load() {
@@ -179,7 +179,7 @@ function setupSectionQuests() {
 
 function setupGameSwitch() {
   const sw = $('#game-switch');
-  try { gameOn = localStorage.getItem(GAME_KEY) === 'on'; } catch (e) { gameOn = false; }
+  try { gameOn = localStorage.getItem(GAME_KEY) !== 'off'; } catch (e) { gameOn = true; }
 
   const apply = () => {
     document.body.classList.toggle('game-off', !gameOn);
