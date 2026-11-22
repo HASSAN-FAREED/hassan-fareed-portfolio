@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hassan Fareed | AI Solutions Analyst</title>
   <meta name="description" content="AI solutions analyst who maps, redesigns and automates organisation workflows end to end, across business functions and industries, with an Agile, data-first approach.">
-  <meta name="theme-color" content="#EDF1F6">
+  <meta name="theme-color" content="#03080F">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hassan Fareed | AI Solutions Analyst">
   <!-- LinkedIn needs a full URL for the preview image. After publishing, replace with
@@ -15,19 +15,29 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:description" content="I automate how organisations run, end to end, with people approving what matters.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3A8A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='%23ffffff'%3EHF%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303080F'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%235BE7FF' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%235BE7FF'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-core"></div>
+    <ol class="boot-lines">
+      <li>Initialising intelligence core</li>
+      <li>Connecting seven business functions</li>
+      <li>Arming human approval gates</li>
+      <li class="boot-ready">Systems online</li>
+    </ol>
+    <p class="boot-skip">Click or press any key to skip</p>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Hassan Fareed, back to top">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1E3A8A"/><text x="16" y="21" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">HF</text></svg>
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#03080F" stroke="#1E4A5C"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#5BE7FF" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="#5BE7FF"/></svg>
         <span>Hassan Fareed</span>
       </a>
       <button class="game-switch" id="game-switch" type="button" role="switch" aria-checked="true" hidden><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span><span class="switch-label">Game mode</span></button>
@@ -64,86 +74,106 @@
           <p class="lead">I map how work really moves between teams, then rebuild it with AI agents and automation that run every day, on the tools you already use. People stay in control: anything that sends, posts or changes a record waits for their approval.</p>
           <div class="cta-row">
             <a class="btn btn-primary" data-link="email" href="mailto:hassanfareed5522@gmail.com">Start a conversation</a>
-            <a class="btn btn-ghost" data-link="resume" href="Hassan-Fareed-Resume.pdf" download>Download resume</a>
           </div>
-          <p class="game-hint">This portfolio is also a game. Explore the map, the seven function suites and the six domains, then take the three-question challenge, to level up from Visitor to Transformation partner. Your progress shows at the bottom right.</p>
+          <div class="mission" id="mission">
+            <p class="mission-title">Your mission</p>
+            <ol class="mission-list">
+              <li data-quest="map">Select a function on the intelligence map</li>
+              <li data-quest="core">Activate the intelligence core</li>
+              <li data-quest="network">Light up all six functions</li>
+              <li data-quest="challenge">Pass the Automation IQ challenge</li>
+            </ol>
+            <p class="mission-note">Every action earns XP. Your level shows at the bottom right.</p>
+          </div>
         </div>
 
         <figure class="opmap-figure">
-          <svg class="opmap" viewBox="0 0 480 450" role="group" aria-labelledby="map-title map-desc">
-            <title id="map-title">Workflow map across seven business functions</title>
-            <desc id="map-desc">A lead is scored in sales, approved by a person and sent. The won deal sets up a delivery project and a sprint report. Finance raises the invoice and builds the board deck. Presales, talent and operations run their own automated steps. Select a lane to read about that function's automation suite.</desc>
-            <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0 0L10 5L0 10z" fill="#4a5c99"/>
-              </marker>
-              <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
-                <feGaussianBlur stdDeviation="3" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-
-            <g class="lanes">
-              <g class="lane-g" data-fn="sales" tabindex="0" role="button" aria-label="Sales lane. Show the sales automation suite."><rect class="lane" x="0.5" y="8" width="479" height="64" rx="12"/><text class="lane-label" x="14" y="44">Sales</text></g>
-              <g class="lane-g" data-fn="presales" tabindex="0" role="button" aria-label="Presales lane. Show the presales automation suite."><rect class="lane" x="0.5" y="82" width="479" height="64" rx="12"/><text class="lane-label" x="14" y="118">Presales</text></g>
-              <g class="lane-g" data-fn="delivery" tabindex="0" role="button" aria-label="Delivery lane. Show the delivery automation suite."><rect class="lane" x="0.5" y="156" width="479" height="64" rx="12"/><text class="lane-label" x="14" y="192">Delivery</text></g>
-              <g class="lane-g" data-fn="finance" tabindex="0" role="button" aria-label="Finance lane. Show the finance automation suite."><rect class="lane" x="0.5" y="230" width="479" height="64" rx="12"/><text class="lane-label" x="14" y="266">Finance</text></g>
-              <g class="lane-g" data-fn="talent" tabindex="0" role="button" aria-label="Talent lane. Show the talent automation suite."><rect class="lane" x="0.5" y="304" width="479" height="64" rx="12"/><text class="lane-label" x="14" y="340">Talent</text></g>
-              <g class="lane-g" data-fn="operations" tabindex="0" role="button" aria-label="Operations lane. Show the operations automation suite."><rect class="lane" x="0.5" y="378" width="479" height="64" rx="12"/><text class="lane-label" x="14" y="414">Operations</text></g>
-            </g>
-
-            <g class="edges">
-              <path d="M220 40H236" marker-end="url(#arr)"/>
-              <path d="M342 40H358" marker-end="url(#arr)"/>
-              <path d="M220 114H236" marker-end="url(#arr)"/>
-              <path d="M342 188H358" marker-end="url(#arr)"/>
-              <path d="M342 262H358" marker-end="url(#arr)"/>
-              <path d="M220 336H236" marker-end="url(#arr)"/>
-              <path d="M220 410H236" marker-end="url(#arr)"/>
-              <path d="M412 57V151H290V169" marker-end="url(#arr)"/>
-              <path d="M412 205V225H290V243" marker-end="url(#arr)"/>
-            </g>
-            <text class="edge-label" x="420" y="108">deal won</text>
-
-            <g class="tokens">
-              <circle class="token" r="4.5" filter="url(#glow)">
-                <animateMotion dur="9s" repeatCount="indefinite" path="M168 40H412V151H290V188H412V225H290V262H412"/>
-              </circle>
-              <circle class="token" r="4.5" filter="url(#glow)" opacity="0">
-                <set attributeName="opacity" to="1" begin="4.5s"/>
-                <animateMotion dur="9s" begin="4.5s" repeatCount="indefinite" path="M168 40H412V151H290V188H412V225H290V262H412"/>
-              </circle>
-              <circle class="token token-sm" r="3" opacity="0">
-                <set attributeName="opacity" to="1" begin="1s"/>
-                <animateMotion dur="3.2s" begin="1s" repeatCount="indefinite" path="M168 114H290"/>
-              </circle>
-              <circle class="token token-sm" r="3" opacity="0">
-                <set attributeName="opacity" to="1" begin="2s"/>
-                <animateMotion dur="3.6s" begin="2s" repeatCount="indefinite" path="M168 336H290"/>
-              </circle>
-              <circle class="token token-sm" r="3" opacity="0">
-                <set attributeName="opacity" to="1" begin="0.5s"/>
-                <animateMotion dur="3s" begin="0.5s" repeatCount="indefinite" path="M168 410H290"/>
-              </circle>
-            </g>
-
-            <g class="nodes">
-              <g class="nd"><rect x="116" y="23" width="104" height="34" rx="9"/><text x="168" y="44">Lead scored</text></g>
-              <g class="nd nd-human"><rect x="238" y="23" width="104" height="34" rx="9"/><text x="290" y="44">You approve</text></g>
-              <g class="nd"><rect x="360" y="23" width="104" height="34" rx="9"/><text x="412" y="44">Outreach sent</text></g>
-              <g class="nd"><rect x="116" y="97" width="104" height="34" rx="9"/><text x="168" y="118">Tender found</text></g>
-              <g class="nd"><rect x="238" y="97" width="104" height="34" rx="9"/><text x="290" y="118">Bench matched</text></g>
-              <g class="nd"><rect x="238" y="171" width="104" height="34" rx="9"/><text x="290" y="192">Project set up</text></g>
-              <g class="nd"><rect x="360" y="171" width="104" height="34" rx="9"/><text x="412" y="192">Sprint report</text></g>
-              <g class="nd"><rect x="238" y="245" width="104" height="34" rx="9"/><text x="290" y="266">Invoice raised</text></g>
-              <g class="nd nd-out"><rect x="360" y="245" width="104" height="34" rx="9"/><text x="412" y="266">Board deck</text></g>
-              <g class="nd"><rect x="116" y="319" width="104" height="34" rx="9"/><text x="168" y="340">Role opened</text></g>
-              <g class="nd"><rect x="238" y="319" width="104" height="34" rx="9"/><text x="290" y="340">Shortlist</text></g>
-              <g class="nd"><rect x="116" y="393" width="104" height="34" rx="9"/><text x="168" y="414">Invoice query</text></g>
-              <g class="nd"><rect x="238" y="393" width="104" height="34" rx="9"/><text x="290" y="414">Status sent</text></g>
-            </g>
-          </svg>
-          <figcaption id="map-caption" aria-live="polite">One lead followed through the organisation: scored, approved by a person, won, delivered, invoiced and reported. Select a lane to see that function's suite.</figcaption>
+          <svg class="opmap" viewBox="0 0 600 560" role="group" aria-labelledby="map-title map-desc">
+<title id="map-title">Organisation intelligence map</title>
+<desc id="map-desc">Six business functions, sales, presales, delivery, finance, operations and talent, sit in a ring around one intelligence core. Each function sends signals into the core, AI agents connect them, and insight flows back out, passing a human approval ring before any action is taken. Neighbouring functions also hand work to each other: a deal won moves to presales, scope moves to delivery, milestones are billed by finance, budget signals reach operations, capacity gaps reach talent, and ready skills return to sales.</desc>
+<defs><radialGradient id="coreGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#5BE7FF" stop-opacity="0.55"/><stop offset="55%" stop-color="#5BE7FF" stop-opacity="0.12"/><stop offset="100%" stop-color="#5BE7FF" stop-opacity="0"/></radialGradient>
+<path id="in-sales" d="M300.0 117.0L300.0 170.0"/>
+<path id="out-sales" d="M300.0 170.0L300.0 117.0"/>
+<path id="in-presales" d="M441.2 198.5L395.3 225.0"/>
+<path id="out-presales" d="M395.3 225.0L441.2 198.5"/>
+<path id="in-delivery" d="M441.2 361.5L395.3 335.0"/>
+<path id="out-delivery" d="M395.3 335.0L441.2 361.5"/>
+<path id="in-finance" d="M300.0 443.0L300.0 390.0"/>
+<path id="out-finance" d="M300.0 390.0L300.0 443.0"/>
+<path id="in-operations" d="M158.8 361.5L204.7 335.0"/>
+<path id="out-operations" d="M204.7 335.0L158.8 361.5"/>
+<path id="in-talent" d="M158.8 198.5L204.7 225.0"/>
+<path id="out-talent" d="M204.7 225.0L158.8 198.5"/>
+<path id="lk-0" d="M340.8 65.2Q437.5 41.8 465.6 137.2"/>
+<path id="lk-1" d="M506.5 207.9Q575.0 280.0 506.5 352.1"/>
+<path id="lk-2" d="M465.6 422.8Q437.5 518.2 340.8 494.8"/>
+<path id="lk-3" d="M259.2 494.8Q162.5 518.2 134.4 422.8"/>
+<path id="lk-4" d="M93.5 352.1Q25.0 280.0 93.5 207.9"/>
+<path id="lk-5" d="M134.4 137.2Q162.5 41.8 259.2 65.2"/>
+</defs>
+<circle cx="300" cy="280" r="140" fill="url(#coreGlow)"/>
+<g class="spokes"><use href="#in-sales" class="spoke"/><use href="#in-presales" class="spoke"/><use href="#in-delivery" class="spoke"/><use href="#in-finance" class="spoke"/><use href="#in-operations" class="spoke"/><use href="#in-talent" class="spoke"/></g>
+<g class="links"><use href="#lk-0" class="link"/><use href="#lk-1" class="link"/><use href="#lk-2" class="link"/><use href="#lk-3" class="link"/><use href="#lk-4" class="link"/><use href="#lk-5" class="link"/></g>
+<text class="link-label" x="427.5" y="59.2">deal won</text>
+<text class="link-label" x="555.0" y="280.0">scope handed over</text>
+<text class="link-label" x="427.5" y="500.8">milestone billed</text>
+<text class="link-label" x="172.5" y="500.8">budget signal</text>
+<text class="link-label" x="45.0" y="280.0">capacity gap</text>
+<text class="link-label" x="172.5" y="59.2">skills ready</text>
+<g class="pulses" aria-hidden="true">
+<circle class="pulse-in" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="0.00s"><mpath href="#in-sales"/></animateMotion></circle>
+<circle class="pulse-out" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.40s"><mpath href="#out-sales"/></animateMotion></circle>
+<circle class="pulse-in" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="0.45s"><mpath href="#in-presales"/></animateMotion></circle>
+<circle class="pulse-out" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.85s"><mpath href="#out-presales"/></animateMotion></circle>
+<circle class="pulse-in" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="0.90s"><mpath href="#in-delivery"/></animateMotion></circle>
+<circle class="pulse-out" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="2.30s"><mpath href="#out-delivery"/></animateMotion></circle>
+<circle class="pulse-in" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.35s"><mpath href="#in-finance"/></animateMotion></circle>
+<circle class="pulse-out" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="2.75s"><mpath href="#out-finance"/></animateMotion></circle>
+<circle class="pulse-in" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.80s"><mpath href="#in-operations"/></animateMotion></circle>
+<circle class="pulse-out" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="3.20s"><mpath href="#out-operations"/></animateMotion></circle>
+<circle class="pulse-in" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="2.25s"><mpath href="#in-talent"/></animateMotion></circle>
+<circle class="pulse-out" r="3.2"><animateMotion dur="2.8s" repeatCount="indefinite" begin="3.65s"><mpath href="#out-talent"/></animateMotion></circle>
+<circle class="pulse-link" r="2.6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0.00s"><mpath href="#lk-0"/></animateMotion></circle>
+<circle class="pulse-link" r="2.6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0.60s"><mpath href="#lk-1"/></animateMotion></circle>
+<circle class="pulse-link" r="2.6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="1.20s"><mpath href="#lk-2"/></animateMotion></circle>
+<circle class="pulse-link" r="2.6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="1.80s"><mpath href="#lk-3"/></animateMotion></circle>
+<circle class="pulse-link" r="2.6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="2.40s"><mpath href="#lk-4"/></animateMotion></circle>
+<circle class="pulse-link" r="2.6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="3.00s"><mpath href="#lk-5"/></animateMotion></circle>
+</g>
+<g class="core-g" tabindex="0" role="button" aria-label="Activate the intelligence core">
+<circle class="ring-approve" cx="300" cy="280" r="104"/>
+<circle class="ring-agents" cx="300" cy="280" r="82"/>
+<circle class="core" cx="300" cy="280" r="58"/>
+<text class="core-t" x="300" y="276">Organisation</text><text class="core-t" x="300" y="293">intelligence</text>
+<text class="ring-t ring-t-agents" x="300" y="193">AI agents</text>
+<text class="ring-t ring-t-approve" x="300" y="396">human approval</text>
+</g>
+<g class="lane-g fn" data-fn="sales" tabindex="0" role="button" aria-label="Sales automation suite">
+<circle class="fn-halo" cx="300.0" cy="75.0" r="49"/><circle class="fn-node" cx="300.0" cy="75.0" r="42"/>
+<text class="fn-name" x="300.0" y="73.0">Sales</text><text class="fn-sub" x="300.0" y="89.0">Lead scored</text>
+</g>
+<g class="lane-g fn" data-fn="presales" tabindex="0" role="button" aria-label="Presales automation suite">
+<circle class="fn-halo" cx="477.5" cy="177.5" r="49"/><circle class="fn-node" cx="477.5" cy="177.5" r="42"/>
+<text class="fn-name" x="477.5" y="175.5">Presales</text><text class="fn-sub" x="477.5" y="191.5">Bid found</text>
+</g>
+<g class="lane-g fn" data-fn="delivery" tabindex="0" role="button" aria-label="Delivery automation suite">
+<circle class="fn-halo" cx="477.5" cy="382.5" r="49"/><circle class="fn-node" cx="477.5" cy="382.5" r="42"/>
+<text class="fn-name" x="477.5" y="380.5">Delivery</text><text class="fn-sub" x="477.5" y="396.5">Sprint report</text>
+</g>
+<g class="lane-g fn" data-fn="finance" tabindex="0" role="button" aria-label="Finance automation suite">
+<circle class="fn-halo" cx="300.0" cy="485.0" r="49"/><circle class="fn-node" cx="300.0" cy="485.0" r="42"/>
+<text class="fn-name" x="300.0" y="483.0">Finance</text><text class="fn-sub" x="300.0" y="499.0">Board deck</text>
+</g>
+<g class="lane-g fn" data-fn="operations" tabindex="0" role="button" aria-label="Operations automation suite">
+<circle class="fn-halo" cx="122.5" cy="382.5" r="49"/><circle class="fn-node" cx="122.5" cy="382.5" r="42"/>
+<text class="fn-name" x="122.5" y="380.5">Operations</text><text class="fn-sub" x="122.5" y="396.5">Status sent</text>
+</g>
+<g class="lane-g fn" data-fn="talent" tabindex="0" role="button" aria-label="Talent automation suite">
+<circle class="fn-halo" cx="122.5" cy="177.5" r="49"/><circle class="fn-node" cx="122.5" cy="177.5" r="42"/>
+<text class="fn-name" x="122.5" y="175.5">Talent</text><text class="fn-sub" x="122.5" y="191.5">Shortlist</text>
+</g>
+</svg>
+          <figcaption id="map-caption" aria-live="polite">Every function feeds one intelligence core. Agents connect the signals, and insight flows back out through a human approval ring. Select a function, or activate the core.</figcaption>
         </figure>
       </div>
 
@@ -172,7 +202,6 @@
           <p>I am Hassan Fareed. I started my career as a data analyst, moved into business analysis, and now turn analysis into working automation and AI agent products for any business function. I start where analysts start, with the process and the data. Then I design the to-be workflow, build it, and stay with the team until it is part of how they work every day.</p>
           
           <div class="cta-row">
-            <a class="btn btn-primary" data-link="resume" href="Hassan-Fareed-Resume.pdf" download>Download resume</a>
             <a class="btn btn-ghost" data-link="linkedin" href="https://www.linkedin.com/in/hassan-fareed-d" target="_blank" rel="noopener">View LinkedIn</a>
           </div>
         </div>
@@ -286,6 +315,42 @@
     </section>
 
     <!-- ============ Business function automation ============ -->
+    <section class="section" id="guardrails" aria-labelledby="guardrails-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="guardrails-title">Security, governance and guardrails</h2>
+          <p>Automation people can trust. Every agent and workflow I design starts from these controls, rather than having them added at the end.</p>
+        </div>
+        <div class="guard-grid">
+          <div class="guard-col">
+            <h3>Security</h3>
+            <ul>
+              <li><strong>Least access.</strong> Agents get only the permissions their task needs, with read-only as the default.</li>
+              <li><strong>Data protection by design.</strong> Personal and client data is scoped against GDPR, HIPAA, India's DPDP Act and UAE PDPL before anything is built.</li>
+              <li><strong>Safe use of AI.</strong> No confidential data in public AI tools, and credentials kept out of prompts and logs.</li>
+            </ul>
+          </div>
+          <div class="guard-col">
+            <h3>Governance</h3>
+            <ul>
+              <li class="guard-human"><strong>Human approval.</strong> Anything that sends, posts or changes a record waits for a person.</li>
+              <li><strong>Full audit trail.</strong> Every input, decision and approval is logged and traceable.</li>
+              <li><strong>Clear ownership.</strong> Each workflow has a named owner, a stated purpose and a regular review.</li>
+            </ul>
+          </div>
+          <div class="guard-col">
+            <h3>Guardrails</h3>
+            <ul>
+              <li><strong>Tested before release.</strong> Outputs are checked against known examples, edge cases and failure paths.</li>
+              <li><strong>Confidence thresholds.</strong> Low-confidence or unusual cases go to a person instead of being acted on.</li>
+              <li><strong>Bounded and monitored.</strong> Agents work only within defined instructions and approved data, and their activity is tracked so problems surface early.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
     <section class="section" id="functions" aria-labelledby="functions-title">
       <div class="wrap">
         <div class="section-head">
@@ -551,46 +616,18 @@
 
     <!-- ============ Experience ============ -->
     <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="wrap exp-grid">
-        <div>
-          <h2 id="experience-title">Experience</h2>
-          <ol class="timeline">
-            <li>
-              <p class="when">Dec 2025 to present</p>
-              <h3>Business Analyst, AI agent products</h3>
-              <p>Requirements and solution design for AI agent products across healthcare, supply chain and BFSI, from MVP to production, with human review at material decisions. Designed and built automation suites for sales, presales, delivery, finance, talent and operations, with the KPIs and dashboards behind them. Coached colleagues on using AI safely. Recognised with a company Spot Award for AI and workflow automation impact.</p>
-            </li>
-            <li>
-              <p class="when">Oct 2024 to Nov 2025</p>
-              <h3>Business Analyst, client delivery</h3>
-              <p>Requirements engineering, BRDs and FRDs across 10+ client projects in healthcare, financial services, construction and media, with UAT and stakeholder sign-off.</p>
-            </li>
-            <li>
-              <p class="when">Jun 2021 to May 2022</p>
-              <h3>Data Analyst, building materials</h3>
-              <p>Analysed sales data and built Power BI dashboards for stakeholder reporting, using Excel and Python for data cleaning, transformation and recurring sales reports.</p>
-            </li>
-            <li>
-              <p class="when">Independent</p>
-              <h3>Builder, Rivox</h3>
-              <p>Built and published an AI learning app on Google Play under Hassmire Ventures.</p>
-            </li>
-          </ol>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="experience-title">AI automation, in practice</h2>
+          <p>Business Analyst, AI agent products, since December 2025.</p>
         </div>
-
-        <div class="side-col">
-          <h2 class="h2-sm">Toolkit</h2>
-          <div class="toolkit">
-            <h3>Analysis and design</h3>
-            <p class="chips"><span>BPMN 2.0</span><span>UML</span><span>Swimlanes</span><span>BRD, FRD and SRS</span><span>User stories</span><span>Requirement traceability</span><span>UAT</span><span>Gap analysis</span><span>5 Whys</span><span>Fishbone</span></p>
-            <h3>Data and analytics</h3>
-            <p class="chips"><span>SQL</span><span>Python</span><span>Power BI</span><span>Excel</span><span>KPI design</span><span>Data dictionaries</span><span>Descriptive and diagnostic analytics</span><span>Dashboards</span><span>Trend analysis</span></p>
-            <h3>Product and Agile delivery</h3>
-            <p class="chips"><span>Scrum</span><span>SAFe</span><span>Kanban</span><span>MoSCoW</span><span>RICE</span><span>WSJF</span><span>OKRs</span><span>Backlog and sprint tools</span></p>
-            <h3>Automation and AI</h3>
-            <p class="chips"><span>Workflow automation</span><span>Multi-agent design</span><span>LLM routing</span><span>Prompt design</span><span>Knowledge graphs</span><span>Human-in-the-loop</span><span>REST APIs</span><span>Integrations with your existing tools</span></p>
-          </div>
-        </div>
+        <ul class="ai-highlight">
+          <li><h3>Agents with a person in control</h3><p>Requirements and solution design for AI agents in healthcare, supply chain and BFSI, from MVP to production, with human review at every material decision.</p></li>
+          <li><h3>Automation across the organisation</h3><p>Automation suites for sales, presales, delivery, finance, talent and operations, running on the tools teams already use.</p></li>
+          <li><h3>One intelligence picture</h3><p>KPIs and dashboards behind every suite, so leaders see the whole organisation in one place.</p></li>
+          <li><h3>Teams that adopt it</h3><p>Coaching colleagues to use AI safely and confidently in their daily work.</p></li>
+          <li class="ai-award"><h3>Recognised</h3><p>A company Spot Award for AI and workflow automation impact.</p></li>
+        </ul>
       </div>
     </section>
 
@@ -602,12 +639,10 @@
           <p>Tell me, and I will show you what an automated version looks like, with the data to prove it and the approval points in the right places.</p>
           <div class="cta-row">
             <a class="btn btn-primary" data-link="email" href="mailto:hassanfareed5522@gmail.com">Email hassanfareed5522@gmail.com</a>
-            <a class="btn btn-ghost" data-link="resume" href="Hassan-Fareed-Resume.pdf" download>Download resume</a>
             <button class="btn btn-ghost" type="button" id="copy-email">Copy email</button>
             <a class="btn btn-ghost" data-link="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener" hidden>LinkedIn</a>
           </div>
           <p class="copy-status" id="copy-status" role="status"></p>
-          <p class="location">Based in Chennai, India. Open to remote and international roles.</p>
         </div>
       </div>
     </section>

@@ -11,7 +11,6 @@ const CONFIG = {
   email: 'hassanfareed5522@gmail.com',
   linkedin: 'https://www.linkedin.com/in/hassan-fareed-d',
   playStore: 'https://play.google.com/store/apps/details?id=com.aiquiz.ai_quiz_app',
-  resume: 'Hassan-Fareed-Resume.pdf',
   caseStudyUrl: ''     // Paste a shared link to the case study PDF. Empty means "request by email".
 };
 
@@ -25,8 +24,11 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 const QUESTS = [
   { id: 'briefing', name: 'Mission briefing', hint: 'Scroll past the opening section', xp: 25 },
-  { id: 'map', name: 'Map reader', hint: 'Select a lane on the workflow map', xp: 50 },
+  { id: 'map', name: 'Map reader', hint: 'Select a function on the intelligence map', xp: 50 },
+  { id: 'core', name: 'Core uplink', hint: 'Activate the intelligence core', xp: 50 },
+  { id: 'network', name: 'Whole network', hint: 'Light up all six functions on the map', xp: 75 },
   { id: 'results', name: 'Show me the numbers', hint: 'Reach the results section', xp: 25 },
+  { id: 'guard', name: 'Guardian', hint: 'Read how the automations stay secure and governed', xp: 25 },
   { id: 'playbook', name: 'Playbook reader', hint: 'Reach the engagement playbook', xp: 25 },
   { id: 'suite', name: 'Suite opener', hint: 'Open a business function automation suite', xp: 50 },
   { id: 'suites', name: 'Whole organisation', hint: 'Open all seven automation suites', xp: 75 },
@@ -35,20 +37,19 @@ const QUESTS = [
   { id: 'challenge', name: 'Automation IQ', hint: 'Finish the three-question challenge', xp: 50 },
   { id: 'perfect', name: 'Perfect run', hint: 'Score 3 out of 3 in the challenge', xp: 50 },
   { id: 'contact', name: 'Ready to talk', hint: 'Reach the contact section', xp: 25 },
-  { id: 'signal', name: 'Signal sent', hint: 'Copy or open my email', xp: 25 },
-  { id: 'resume', name: 'Paper trail', hint: 'Download the resume', xp: 25 }
+  { id: 'signal', name: 'Signal sent', hint: 'Copy or open my email', xp: 25 }
 ];
 
 const LEVELS = [
   { min: 0, name: 'Visitor' },
-  { min: 100, name: 'Analyst' },
-  { min: 200, name: 'Process designer' },
-  { min: 350, name: 'Automation lead' },
-  { min: 550, name: 'Transformation partner' }
+  { min: 120, name: 'Analyst' },
+  { min: 260, name: 'Process designer' },
+  { min: 420, name: 'Automation lead' },
+  { min: 675, name: 'Transformation partner' }
 ];
 
 const MAX_XP = QUESTS.reduce((sum, q) => sum + q.xp, 0);
-const STORE_KEY = 'hf-portfolio-quests-v1';
+const STORE_KEY = 'hf-portfolio-quests-v2';
 const GAME_KEY = 'hf-portfolio-game-mode';
 let gameOn = true;
 
@@ -92,6 +93,12 @@ function renderHud() {
   $('#hud-sub').textContent = xp >= MAX_XP
     ? 'Every achievement unlocked. You have seen the full picture.'
     : done.size + ' of ' + QUESTS.length + ' unlocked. Explore the site to find the rest.';
+
+  $$('.mission-list [data-quest]').forEach((li) => {
+    const isDone = done.has(li.dataset.quest);
+    li.classList.toggle('is-done', isDone);
+    li.setAttribute('aria-label', li.textContent + (isDone ? ', complete' : ''));
+  });
 
   const list = $('#quest-list');
   list.textContent = '';
@@ -165,7 +172,7 @@ function setupHud() {
 
 function setupSectionQuests() {
   if (!('IntersectionObserver' in window)) return;
-  const map = { about: 'briefing', results: 'results', approach: 'playbook', contact: 'contact' };
+  const map = { about: 'briefing', results: 'results', approach: 'playbook', guardrails: 'guard', contact: 'contact' };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) award(map[entry.target.id]);
@@ -217,11 +224,6 @@ function applyConfig() {
 
   $$('[data-link="play"]').forEach((a) => { a.href = CONFIG.playStore; });
 
-  $$('[data-link="resume"]').forEach((a) => {
-    a.href = CONFIG.resume;
-    a.setAttribute('download', CONFIG.resume.split('/').pop());
-    a.addEventListener('click', () => award('resume'));
-  });
 
   $$('[data-link="linkedin"]').forEach((a) => {
     a.hidden = !CONFIG.linkedin;
@@ -284,10 +286,10 @@ function setupNavHighlight() {
 /* ---------- Workflow map lanes ---------- */
 const FUNCTION_INFO = {
   sales: { text: 'Sales automation suite: morning lead digests and monthly hot lead reports.', target: 'fn-sales' },
-  presales: { text: 'Presales automation suite: bench-to-job matching, tender discovery and account signal digests.', target: 'fn-presales' },
+  presales: { text: 'Presales automation suite: bench-to-job matching, bid discovery and account signal digests.', target: 'fn-presales' },
   delivery: { text: 'Delivery automation suite: sprint status, velocity and workload reports, with the deck and email.', target: 'fn-delivery' },
-  finance: { text: 'Finance automation suite: a 22-slide monthly finance report built from accounting data.', target: 'fn-finance' },
-  talent: { text: 'Talent automation suite: candidate sourcing from the recruiting system and LinkedIn.', target: 'fn-talent' },
+  finance: { text: 'Finance automation suite: a 22-slide monthly finance report built from your accounting system.', target: 'fn-finance' },
+  talent: { text: 'Talent automation suite: candidate sourcing from your recruiting system and professional networks.', target: 'fn-talent' },
   operations: { text: 'Operations automation suite: invoice and project status on request.', target: 'fn-operations' }
 };
 
@@ -299,6 +301,8 @@ function openSuite(id) {
   const summary = suite.querySelector('summary');
   if (summary) summary.focus({ preventScroll: true });
 }
+
+const seenFns = new Set();
 
 function setupMap() {
   const svg = $('.opmap');
@@ -318,7 +322,24 @@ function setupMap() {
     open.addEventListener('click', () => openSuite(info.target));
     caption.appendChild(open);
     award('map');
+    seenFns.add(lane.dataset.fn);
+    lane.classList.add('is-seen');
+    if (seenFns.size === lanes.length) award('network');
   };
+
+  const core = $('.core-g', svg);
+  if (core) {
+    const activate = () => {
+      lanes.forEach((l) => l.classList.remove('is-active'));
+      svg.classList.add('core-on');
+      caption.textContent = 'Intelligence core online: signals from all six functions meet here, agents connect them, and nothing leaves without a person approving it.';
+      award('core');
+    };
+    core.addEventListener('click', activate);
+    core.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); }
+    });
+  }
 
   lanes.forEach((lane) => {
     lane.addEventListener('click', () => select(lane));
@@ -514,7 +535,28 @@ function setupCopyEmail() {
   });
 }
 
+/* ---------- Start-up sequence ---------- */
+function setupBoot() {
+  const boot = $('#boot');
+  if (!boot) return;
+  let seen = false;
+  try { seen = sessionStorage.getItem('hf-boot') === '1'; } catch (e) { seen = false; }
+  if (reducedMotion || seen) { boot.remove(); return; }
+  const finish = () => {
+    if (!boot.isConnected) return;
+    boot.classList.add('is-done');
+    setTimeout(() => boot.remove(), 450);
+    try { sessionStorage.setItem('hf-boot', '1'); } catch (e) { /* ignore */ }
+    window.removeEventListener('keydown', finish);
+  };
+  boot.classList.add('is-running');
+  boot.addEventListener('click', finish);
+  window.addEventListener('keydown', finish);
+  setTimeout(finish, 2400);
+}
+
 /* ---------- Start ---------- */
+setupBoot();
 setupGameSwitch();
 applyConfig();
 setupNav();
