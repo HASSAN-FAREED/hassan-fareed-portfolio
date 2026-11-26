@@ -121,6 +121,26 @@ function award(id) {
   renderHud();
   const xp = currentXp();
   const after = levelFor(xp);
+  const fill = $('#xp-fill');
+  const hudBtn = $('#hud-button');
+  [fill, hudBtn].forEach((n) => {
+    if (!n || reducedMotion) return;
+    n.classList.remove('is-bump');
+    void n.offsetWidth;
+    n.classList.add('is-bump');
+  });
+
+  if (after.number > before.number && !reducedMotion) {
+    const flash = $('#levelup');
+    const label = $('#levelup-n');
+    if (flash && label) {
+      label.textContent = after.name;
+      flash.classList.remove('is-on');
+      void flash.offsetWidth;
+      flash.classList.add('is-on');
+    }
+  }
+
   if (xp >= MAX_XP) {
     toast('<strong>All achievements unlocked.</strong> You know my work as well as I do. <a href="#contact">Let\'s talk</a>.');
   } else if (after.number > before.number) {
@@ -638,3 +658,37 @@ setupMap();
 setupDomains();
 setupChallenge();
 setupCopyEmail();
+
+/* Reveal sections as they arrive */
+(function setupReveal() {
+  const items = $$('.reveal');
+  if (!items.length) return;
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    items.forEach((n) => n.classList.add('is-in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  items.forEach((n) => io.observe(n));
+}());
+
+/* If nobody touches the map, show them it is alive */
+(function setupMapHint() {
+  const svg = $('.opmap');
+  const readout = $('#readout');
+  if (!svg || !readout || reducedMotion) return;
+  let used = false;
+  const stop = () => { used = true; };
+  svg.addEventListener('click', stop, { once: true });
+  $$('.map-chip, #deal-btn').forEach((b) => b.addEventListener('click', stop, { once: true }));
+  setTimeout(() => {
+    if (used) return;
+    const first = $('.fn[data-fn="sales"]', svg);
+    if (first) first.classList.add('is-hinted');
+  }, 6000);
+}());

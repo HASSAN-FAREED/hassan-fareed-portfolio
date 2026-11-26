@@ -265,3 +265,68 @@ body.game-off .hud, body.game-off .toast, body.game-off .xp-track { display: non
 .mission-list a { color: inherit; }
 
 @media (max-width: 980px) { .work-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Motion: everything arrives, nothing jumps ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+.work-grid.is-in .card:nth-child(2), .guard-grid.is-in .card:nth-child(2) { transition-delay: 0.09s; }
+.work-grid.is-in .card:nth-child(3), .guard-grid.is-in .card:nth-child(3) { transition-delay: 0.18s; }
+
+/* Hero: the key word draws itself in */
+.hl { position: relative; white-space: nowrap; }
+.hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.06em; height: 0.09em; background: var(--navy); transform: scaleX(0); transform-origin: left; animation: draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
+@keyframes draw { to { transform: scaleX(1); } }
+
+/* Cards lift and sharpen on approach */
+.card, .domain-chip, .quiz-option { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.work-grid .card:hover, .flow .card:hover { transform: translateY(-4px); border-color: var(--navy); }
+.domain-chip:hover { transform: translateY(-2px); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn { transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+.btn-quiet { background: transparent; border-color: var(--border); color: var(--ink); }
+.btn-quiet:hover { border-color: var(--navy); color: var(--navy); }
+
+/* The card settles in on load; the map itself stays still so targets never move */
+.map-card { animation: settle 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes settle { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
+.map-chip, .deal-btn { transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+.map-chip:hover, .deal-btn:hover { transform: translateY(-2px); }
+.readout h3, .readout .ro-text, .readout dl { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Engagement flow ---------- */
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: f; }
+.flow .card { position: relative; padding: 26px; }
+.flow .card:nth-child(2) { transition-delay: 0.08s; }
+.flow .card:nth-child(3) { transition-delay: 0.16s; }
+.flow .card:nth-child(4) { transition-delay: 0.24s; }
+.flow-n { display: block; margin-bottom: 10px; color: var(--navy); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.12em; }
+.flow h3 { margin-bottom: 8px; font-size: 1.16rem; font-weight: 600; }
+.flow p { color: var(--ink-2); }
+@media (max-width: 980px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Level up: noticeable, never in the way ---------- */
+.levelup { position: fixed; left: 50%; top: 24px; z-index: 70; display: grid; justify-items: center; gap: 2px; padding: 16px 34px; border: 1.5px solid var(--navy); border-radius: 12px; background: var(--card); box-shadow: 0 18px 40px rgba(17, 24, 39, 0.16); transform: translate(-50%, -16px); opacity: 0; pointer-events: none; }
+.levelup.is-on { animation: pop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.levelup-k { color: var(--navy); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.levelup-n { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+@keyframes pop { 0% { opacity: 0; transform: translate(-50%, -16px) scale(0.94); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -10px) scale(0.98); } }
+
+/* XP bar pulses when it grows */
+.xp-fill.is-bump { animation: bump 0.7s ease; }
+@keyframes bump { 50% { box-shadow: 0 0 14px 2px rgba(30, 58, 138, 0.55); } }
+.hud-button.is-bump { animation: nudge 0.5s ease; }
+@keyframes nudge { 30% { transform: translateY(-4px); } 60% { transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .hl::after { animation: none; transform: scaleX(1); }
+  .map-card, .readout h3, .readout .ro-text, .readout dl, .levelup.is-on, .xp-fill.is-bump, .hud-button.is-bump { animation: none; }
+  .levelup.is-on { opacity: 0; }
+}
+
+/* Idle hint: one node pulses to show the map responds */
+.opmap .fn.is-hinted .fn-halo { stroke: #fff; stroke-width: 2; animation: ping 1.8s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.9; } 70% { transform: scale(1.18); opacity: 0; } 100% { opacity: 0; } }
+.opmap .fn.is-hinted .fn-halo { transform-origin: center; transform-box: fill-box; }
