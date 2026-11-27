@@ -30,8 +30,9 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
           <li><a href="#top">Intelligence</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
           <li><a href="#domains">Domains</a></li>
-          <li><a href="#work">Work</a></li>
+          <li><a href="#work">Proof</a></li>
           <li><a href="#challenge-section">Challenge</a></li>
           <li><a href="#guardrails">Guardrails</a></li>
           <li><a href="#engage">Process</a></li>
@@ -47,20 +48,20 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="role-pill"><span class="dot" aria-hidden="true"></span>AI solutions and automation</p>
-          <h1 id="hero-title">I automate how <span class="hl">organisations</span> run, end to end.</h1>
-          <p class="lead">I connect every business function into one intelligence: AI agents link the signals, and people approve what matters. Explore the map to see how it works.</p>
+          <h1 id="hero-title">Automation measured in <span class="hl">outcomes</span>, not hours.</h1>
+          <p class="lead">I design AI agents and workflows around one result you can measure: hours returned, reports delivered, decisions made sooner. Every function connects into one intelligence, and people approve what matters.</p>
           <div class="cta-row">
             <a class="btn btn-primary" data-link="email" href="mailto:hassanfareed5522@gmail.com">Start a conversation</a>
-            <a class="btn btn-quiet" href="#work">See the work</a>
+            <a class="btn btn-quiet" href="#outcomes">Build an outcome</a>
           </div>
           <p class="recognised">Spot Award for AI and workflow automation impact.</p>
           <div class="mission" id="mission">
             <p class="card-label">Your mission</p>
             <ol class="mission-list">
+              <li data-quest="outcome"><a href="#outcomes">Build an outcome</a></li>
               <li data-quest="fn">Select a function on the map</li>
               <li data-quest="ask">Ask the organisation a question</li>
-              <li data-quest="trace">Follow a deal through every team</li>
-              <li data-quest="challenge"><a href="#challenge-section">Pass the Automation IQ challenge</a></li>
+                            <li data-quest="challenge"><a href="#challenge-section">Pass the Automation IQ challenge</a></li>
             </ol>
           </div>
         </div>
@@ -136,10 +137,54 @@
       </div>
     </section>
 
+    <section class="section" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 &middot; Outcome builder</p>
+          <h2 id="outcomes-title">Pick an outcome. See what it returns.</h2>
+          <p>Each figure comes from automations already in use. Set your team, and the builder shows the time handed back every month.</p>
+        </div>
+        <div class="builder reveal">
+          <div class="builder-pick" role="radiogroup" aria-label="Choose an outcome">
+            <button type="button" class="pick" role="radio" aria-checked="true" data-outcome="sales">
+              <span class="pick-k">Sales</span><span class="pick-t">Every rep starts the day with researched leads</span>
+            </button>
+            <button type="button" class="pick" role="radio" aria-checked="false" data-outcome="finance">
+              <span class="pick-k">Finance</span><span class="pick-t">The monthly finance report, built from the books</span>
+            </button>
+            <button type="button" class="pick" role="radio" aria-checked="false" data-outcome="delivery">
+              <span class="pick-k">Delivery</span><span class="pick-t">Sprint reporting that writes itself</span>
+            </button>
+          </div>
+          <div class="builder-panel">
+            <label class="slider" for="b-input">
+              <span class="slider-top"><span id="b-label">Sales reps</span><output id="b-value" for="b-input">10</output></span>
+              <input type="range" id="b-input" min="1" max="50" value="10">
+            </label>
+            <label class="slider" for="b-input2" id="b-row2" hidden>
+              <span class="slider-top"><span id="b-label2">Sprint length (weeks)</span><output id="b-value2" for="b-input2">2</output></span>
+              <input type="range" id="b-input2" min="1" max="4" value="2">
+            </label>
+            <div class="result" aria-live="polite">
+              <p class="result-k">Returned to your team each month</p>
+              <p class="result-n"><span id="b-hours">131</span><span class="result-u"> hours</span></p>
+              <p class="result-d" id="b-days">About 16 working days</p>
+            </div>
+            <dl class="builder-facts">
+              <div><dt>Measured by</dt><dd id="b-metric">Minutes of lead research saved per rep each morning</dd></div>
+              <div><dt>Basis</dt><dd id="b-basis">30 to 45 minutes per rep per day, on 21 working days <span class="tag-inline">Estimate</span></dd></div>
+              <div><dt>A person approves</dt><dd id="b-approve">Every message before it is sent</dd></div>
+            </dl>
+            <p class="builder-note">Illustrative, from my own measured estimates. In a real engagement the baseline is measured first, and the outcome is reported against it every month.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="domains" aria-labelledby="domains-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">01 · Domains</p>
+          <p class="eyebrow">02 &middot; Domains</p>
           <h2 id="domains-title">Industries I work across</h2>
           <p id="domain-counter" class="counter">0 of 6 explored</p>
         </div>
@@ -158,9 +203,9 @@
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">02 &middot; Selected work</p>
-          <h2 id="work-title">What it looks like in practice</h2>
-          <p>Three engagements taken from the problem through to a result.</p>
+          <p class="eyebrow">03 &middot; Selected work</p>
+          <h2 id="work-title">Outcomes delivered</h2>
+          <p>Result first, then how it was reached.</p>
         </div>
         <div class="work-grid reveal">
           <article class="card reveal">
@@ -206,7 +251,7 @@
     <section class="section" id="challenge-section" aria-labelledby="challenge-title">
       <div class="wrap challenge-grid">
         <div class="section-head reveal">
-          <p class="eyebrow">03 &middot; Challenge</p>
+          <p class="eyebrow">04 &middot; Challenge</p>
           <h2 id="challenge-title">Automation IQ</h2>
           <p>Three quick questions on automation, data and Agile delivery. Score 3 out of 3 for a bonus.</p>
         </div>
@@ -222,7 +267,7 @@
     <section class="section" id="guardrails" aria-labelledby="guardrails-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">04 &middot; Guardrails</p>
+          <p class="eyebrow">05 &middot; Guardrails</p>
           <h2 id="guardrails-title">Security, governance and guardrails</h2>
           <p>Every agent and workflow I design starts from these controls, not from a fix at the end.</p>
         </div>
@@ -258,15 +303,15 @@
     <section class="section" id="engage" aria-labelledby="engage-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">05 &middot; Working together</p>
-          <h2 id="engage-title">How an engagement runs</h2>
-          <p>Four stages, each ending in something you can see and sign off.</p>
+          <p class="eyebrow">06 &middot; Working together</p>
+          <h2 id="engage-title">How an outcome is delivered</h2>
+          <p>A loop, not a project: the outcome is agreed first and measured every month after.</p>
         </div>
         <ol class="flow">
-          <li class="card reveal"><span class="flow-n">01</span><h3>Map</h3><p>Workshops and site visits to see how the work really moves, written up as as-is and to-be process maps.</p></li>
-          <li class="card reveal"><span class="flow-n">02</span><h3>Prove</h3><p>The highest-value workflow first, with the data baselined so the improvement can be measured.</p></li>
-          <li class="card reveal"><span class="flow-n">03</span><h3>Build</h3><p>Requirements, acceptance criteria and UAT through to sign-off, with approval gates in the right places.</p></li>
-          <li class="card reveal"><span class="flow-n">04</span><h3>Hand over</h3><p>Your team runs it, with documentation, monitoring and the coaching to keep improving it.</p></li>
+          <li class="card reveal"><span class="flow-n">01</span><h3>Define and baseline</h3><p>Agree one outcome and measure today's baseline, so the improvement is provable, not claimed.</p></li>
+          <li class="card reveal"><span class="flow-n">02</span><h3>Prove on one workflow</h3><p>Ship the highest-value workflow first, with requirements, acceptance criteria and UAT through to sign-off.</p></li>
+          <li class="card reveal"><span class="flow-n">03</span><h3>Scale with guardrails</h3><p>Extend across functions, with least access, audit trails and a person approving what matters.</p></li>
+          <li class="card reveal"><span class="flow-n">04</span><h3>Measure every month</h3><p>Report the outcome against the baseline, and coach the team to keep improving it.</p></li>
         </ol>
       </div>
     </section>

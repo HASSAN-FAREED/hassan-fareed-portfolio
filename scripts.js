@@ -27,6 +27,8 @@ function el(tag, cls, text) {
 
 const QUESTS = [
   { id: 'briefing', name: 'Mission briefing', hint: 'Scroll past the opening section', xp: 25 },
+  { id: 'outcome', name: 'Outcome builder', hint: 'Build an outcome in the outcome builder', xp: 50 },
+  { id: 'tuner', name: 'Fine tuner', hint: 'Try all three outcomes', xp: 50 },
   { id: 'fn', name: 'Map reader', hint: 'Select a function on the map', xp: 50 },
   { id: 'network', name: 'Whole network', hint: 'Select all six functions', xp: 75 },
   { id: 'core', name: 'Core uplink', hint: 'Activate the intelligence core', xp: 50 },
@@ -615,7 +617,7 @@ function setupNav() {
 
 function setupSectionQuests() {
   if (!('IntersectionObserver' in window)) return;
-  const quests = { domains: 'briefing', work: 'proof', guardrails: 'guard', contact: 'contact' };
+  const quests = { outcomes: 'briefing', domains: 'briefing', work: 'proof', guardrails: 'guard', contact: 'contact' };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => { if (entry.isIntersecting) award(quests[entry.target.id]); });
   }, { threshold: 0.25 });
@@ -631,7 +633,7 @@ function setupSectionQuests() {
       });
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  ['top', 'domains', 'work', 'challenge-section', 'guardrails'].forEach((id) => { const node = document.getElementById(id); if (node) active.observe(node); });
+  ['top', 'outcomes', 'domains', 'work', 'challenge-section', 'guardrails', 'engage'].forEach((id) => { const node = document.getElementById(id); if (node) active.observe(node); });
 }
 
 function setupCopyEmail() {
@@ -658,6 +660,96 @@ setupMap();
 setupDomains();
 setupChallenge();
 setupCopyEmail();
+
+/* Outcome builder: only measured figures, ranges shown honestly */
+(function setupBuilder() {
+  const picks = $$('.pick');
+  const input = $('#b-input');
+  const input2 = $('#b-input2');
+  const row2 = $('#b-row2');
+  if (!picks.length || !input) return;
+  const OUT = {
+    sales: {
+      label: 'Sales reps', min: 1, max: 50, value: 10,
+      metric: 'Minutes of lead research saved per rep each morning',
+      basis: '30 to 45 minutes per rep per day, on 21 working days',
+      approve: 'Every message before it is sent',
+      hours: (n) => [n * 30 * 21 / 60, n * 45 * 21 / 60]
+    },
+    finance: {
+      label: 'Finance reports a month', min: 1, max: 12, value: 1,
+      metric: 'Hours to produce the monthly finance report',
+      basis: 'From about 2 working days to under 2 hours per report',
+      approve: 'The final report before it is shared',
+      hours: (n) => [n * 12, n * 14]
+    },
+    delivery: {
+      label: 'Projects reporting each sprint', min: 1, max: 20, value: 4,
+      metric: 'Hours spent building sprint status and workload reports',
+      basis: 'About 2 hours saved per project, every sprint',
+      approve: 'The summary before it goes out',
+      two: true,
+      hours: (n, w) => { const h = n * (4.33 / w) * 2; return [h, h]; }
+    }
+  };
+  let key = 'sales';
+  let shown = 0;
+  const tried = new Set(['sales']);
+  let touched = false;
+
+  const animate = (target) => {
+    const node = $('#b-hours');
+    if (reducedMotion) { node.textContent = target; shown = target; return; }
+    const from = shown;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 520);
+      const e = 1 - Math.pow(1 - t, 3);
+      node.textContent = Math.round(from + (target - from) * e);
+      if (t < 1) requestAnimationFrame(step); else shown = target;
+    };
+    requestAnimationFrame(step);
+  };
+
+  const render = () => {
+    const o = OUT[key];
+    const n = Number(input.value);
+    const w = Number(input2.value);
+    $('#b-value').textContent = n;
+    $('#b-value2').textContent = w;
+    const [lo, hi] = o.hours(n, w);
+    const mid = Math.round((lo + hi) / 2);
+    animate(mid);
+    const days = Math.max(1, Math.round(mid / 8));
+    const range = Math.round(lo) === Math.round(hi) ? '' : ', within a range of ' + Math.round(lo) + ' to ' + Math.round(hi) + ' hours';
+    $('#b-days').textContent = 'About ' + days + ' working ' + (days === 1 ? 'day' : 'days') + range;
+    $('#b-metric').textContent = o.metric;
+    const basis = $('#b-basis');
+    basis.textContent = o.basis + ' ';
+    basis.appendChild(el('span', 'tag-inline', 'Estimate'));
+    $('#b-approve').textContent = o.approve;
+  };
+
+  const choose = (k) => {
+    key = k;
+    const o = OUT[k];
+    picks.forEach((p) => p.setAttribute('aria-checked', String(p.dataset.outcome === k)));
+    $('#b-label').textContent = o.label;
+    input.min = o.min; input.max = o.max; input.value = o.value;
+    row2.hidden = !o.two;
+    render();
+    tried.add(k);
+    award('outcome');
+    if (tried.size === 3) award('tuner');
+  };
+
+  picks.forEach((p) => p.addEventListener('click', () => choose(p.dataset.outcome)));
+  [input, input2].forEach((i) => i.addEventListener('input', () => {
+    render();
+    if (!touched) { touched = true; award('outcome'); }
+  }));
+  render();
+}());
 
 /* Header hairline appears only once the page scrolls */
 (function setupHeader() {
