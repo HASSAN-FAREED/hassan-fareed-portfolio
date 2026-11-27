@@ -585,11 +585,38 @@ function setupChallenge() {
    Page behaviour
    ========================================================================== */
 
+/* A short brief, so the first email already says what matters */
+function mailtoHref() {
+  const lines = [
+    'Hi Hassan,',
+    '',
+    'I would like to explore an outcome for my organisation.',
+    '',
+    'Industry:',
+    'Company and team size:',
+    'The outcome we want (for example hours returned, faster reports, fewer manual checks):',
+    'The workflow it affects today:',
+    'How we use AI today (not yet / experimenting / in production):',
+    'Tools and systems we already use:',
+    'When we would like to start:'
+  ];
+  const built = document.body.dataset.outcome;
+  if (built) lines.push('', 'From your outcome builder: ' + built);
+  lines.push('', 'Thanks,', '[Your name]', '[Role and company]');
+  const subject = built ? 'Exploring an outcome: ' + built.split(':')[0] : 'Exploring an automation outcome';
+  return 'mailto:' + CONFIG.email +
+    '?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(lines.join('\r\n'));
+}
+
 function applyConfig() {
   $$('[data-link="email"]').forEach((a) => {
-    a.href = 'mailto:' + CONFIG.email;
+    a.href = mailtoHref();
     if (a.textContent.indexOf('@') !== -1) a.textContent = 'Email ' + CONFIG.email;
-    a.addEventListener('click', () => award('signal'));
+    a.addEventListener('click', () => {
+      a.href = mailtoHref();
+      award('signal');
+    });
   });
   $$('[data-link="linkedin"]').forEach((a) => {
     a.hidden = !CONFIG.linkedin;
@@ -674,6 +701,7 @@ setupCopyEmail();
       metric: 'Minutes of lead research saved per rep each morning',
       basis: '30 to 45 minutes per rep per day, on 21 working days',
       approve: 'Every message before it is sent',
+      phrase: (n) => n + ' sales ' + (n === 1 ? 'rep' : 'reps'),
       hours: (n) => [n * 30 * 21 / 60, n * 45 * 21 / 60]
     },
     finance: {
@@ -681,6 +709,7 @@ setupCopyEmail();
       metric: 'Hours to produce the monthly finance report',
       basis: 'From about 2 working days to under 2 hours per report',
       approve: 'The final report before it is shared',
+      phrase: (n) => n + ' finance ' + (n === 1 ? 'report' : 'reports') + ' a month',
       hours: (n) => [n * 12, n * 14]
     },
     delivery: {
@@ -689,10 +718,12 @@ setupCopyEmail();
       basis: 'About 2 hours saved per project, every sprint',
       approve: 'The summary before it goes out',
       two: true,
+      phrase: (n, w) => n + ' ' + (n === 1 ? 'project' : 'projects') + ' on ' + w + '-week sprints',
       hours: (n, w) => { const h = n * (4.33 / w) * 2; return [h, h]; }
     }
   };
   let key = 'sales';
+  let interacted = false;
   let shown = 0;
   const tried = new Set(['sales']);
   let touched = false;
@@ -728,10 +759,15 @@ setupCopyEmail();
     basis.textContent = o.basis + ' ';
     basis.appendChild(el('span', 'tag-inline', 'Estimate'));
     $('#b-approve').textContent = o.approve;
+    if (interacted) {
+      const title = $('.pick[data-outcome="' + key + '"] .pick-t');
+      document.body.dataset.outcome = (title ? title.textContent : key) + ': ' + o.phrase(n, w) + ', about ' + mid + ' hours a month';
+    }
   };
 
   const choose = (k) => {
     key = k;
+    interacted = true;
     const o = OUT[k];
     picks.forEach((p) => p.setAttribute('aria-checked', String(p.dataset.outcome === k)));
     $('#b-label').textContent = o.label;
@@ -745,6 +781,7 @@ setupCopyEmail();
 
   picks.forEach((p) => p.addEventListener('click', () => choose(p.dataset.outcome)));
   [input, input2].forEach((i) => i.addEventListener('input', () => {
+    interacted = true;
     render();
     if (!touched) { touched = true; award('outcome'); }
   }));
