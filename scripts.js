@@ -659,6 +659,38 @@ setupDomains();
 setupChallenge();
 setupCopyEmail();
 
+/* Header hairline appears only once the page scrolls */
+(function setupHeader() {
+  const header = $('.site-header');
+  if (!header) return;
+  const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+}());
+
+/* The map leans a few pixels toward the cursor */
+(function setupMapTilt() {
+  const card = $('.map-card');
+  const svg = $('.opmap');
+  if (!card || !svg || reducedMotion || !window.matchMedia('(hover: hover)').matches) return;
+  let frame = null;
+  card.addEventListener('pointermove', (event) => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      const box = card.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      card.classList.add('is-tracking');
+      svg.style.transform = 'translate3d(' + (x * 10).toFixed(2) + 'px, ' + (y * 8).toFixed(2) + 'px, 0)';
+    });
+  });
+  card.addEventListener('pointerleave', () => {
+    card.classList.remove('is-tracking');
+    svg.style.transform = '';
+  });
+}());
+
 /* Reveal sections as they arrive */
 (function setupReveal() {
   const items = $$('.reveal');

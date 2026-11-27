@@ -266,67 +266,144 @@ body.game-off .hud, body.game-off .toast, body.game-off .xp-track { display: non
 
 @media (max-width: 980px) { .work-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- Motion: everything arrives, nothing jumps ---------- */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-.reveal.is-in { opacity: 1; transform: none; }
-.work-grid.is-in .card:nth-child(2), .guard-grid.is-in .card:nth-child(2) { transition-delay: 0.09s; }
-.work-grid.is-in .card:nth-child(3), .guard-grid.is-in .card:nth-child(3) { transition-delay: 0.18s; }
+/* ==========================================================================
+   Motion system
+   One easing curve, one duration scale, transform and opacity only.
+   ========================================================================== */
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 180ms;
+  --base: 320ms;
+  --slow: 620ms;
+}
 
-/* Hero: the key word draws itself in */
+/* Sections resolve into place: blur and lift, never a slide */
+.reveal { opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(6px); transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease), filter var(--slow) var(--ease); will-change: opacity, transform; }
+.reveal.is-in { opacity: 1; transform: none; filter: none; }
+.work-grid.is-in .card, .guard-grid.is-in .card, .flow.is-in .card { animation: lift var(--slow) var(--ease) backwards; }
+.work-grid.is-in .card:nth-child(2), .guard-grid.is-in .card:nth-child(2), .flow.is-in .card:nth-child(2) { animation-delay: 70ms; }
+.work-grid.is-in .card:nth-child(3), .guard-grid.is-in .card:nth-child(3), .flow.is-in .card:nth-child(3) { animation-delay: 140ms; }
+.flow.is-in .card:nth-child(4) { animation-delay: 210ms; }
+@keyframes lift { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+
+/* Hero: the rule under the key word draws itself once the line has settled */
 .hl { position: relative; white-space: nowrap; }
-.hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.06em; height: 0.09em; background: var(--navy); transform: scaleX(0); transform-origin: left; animation: draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
+.hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 2px; background: var(--navy); transform: scaleX(0); transform-origin: left; animation: draw 760ms var(--ease) 620ms forwards; }
 @keyframes draw { to { transform: scaleX(1); } }
 
-/* Cards lift and sharpen on approach */
-.card, .domain-chip, .quiz-option { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
-.work-grid .card:hover, .flow .card:hover { transform: translateY(-4px); border-color: var(--navy); }
-.domain-chip:hover { transform: translateY(-2px); }
-.btn-primary:hover { transform: translateY(-2px); }
-.btn { transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+/* Interactive surfaces: short, flat, precise */
+.card, .domain-chip, .quiz-option, .map-chip, .deal-btn, .btn { transition: transform var(--fast) var(--ease), border-color var(--fast) var(--ease), background var(--fast) var(--ease), box-shadow var(--base) var(--ease); }
+.work-grid .card:hover, .flow .card:hover { transform: translate3d(0, -3px, 0); border-color: var(--rule); box-shadow: 0 14px 32px rgba(17, 24, 39, 0.07); }
+.domain-chip:hover, .map-chip:hover, .deal-btn:hover, .btn-primary:hover { transform: translate3d(0, -2px, 0); }
+.btn:active, .map-chip:active, .deal-btn:active, .domain-chip:active { transform: translate3d(0, 0, 0) scale(0.985); transition-duration: 80ms; }
 .btn-quiet { background: transparent; border-color: var(--border); color: var(--ink); }
 .btn-quiet:hover { border-color: var(--navy); color: var(--navy); }
 
-/* The card settles in on load; the map itself stays still so targets never move */
-.map-card { animation: settle 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes settle { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
-.map-chip, .deal-btn { transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
-.map-chip:hover, .deal-btn:hover { transform: translateY(-2px); }
-.readout h3, .readout .ro-text, .readout dl { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+/* The map card holds still; its contents do the moving */
+.map-card { animation: settle var(--slow) var(--ease); }
+@keyframes settle { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+.readout h3, .readout .ro-text, .readout dl, .readout .step-n { animation: rise var(--base) var(--ease) backwards; }
+.readout .ro-text, .readout dl { animation-delay: 50ms; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 6px, 0); } }
+
+/* Map internals: state changes ease, they never snap */
+.opmap .fn-node, .opmap .fn-halo, .opmap .link, .opmap .link-label, .opmap .spoke, .opmap .ring-approve { transition: all var(--base) var(--ease); }
+.opmap .fn { transform-box: fill-box; transform-origin: center; }
+.opmap .fn:hover { transform: scale(1.045); }
+.opmap .fn.is-active { transform: scale(1.07); }
+.opmap .core-g { transform-box: fill-box; transform-origin: center; transition: transform var(--base) var(--ease); }
+.opmap .core-g:hover { transform: scale(1.04); }
 
 /* ---------- Engagement flow ---------- */
-.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: f; }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .flow .card { position: relative; padding: 26px; }
-.flow .card:nth-child(2) { transition-delay: 0.08s; }
-.flow .card:nth-child(3) { transition-delay: 0.16s; }
-.flow .card:nth-child(4) { transition-delay: 0.24s; }
-.flow-n { display: block; margin-bottom: 10px; color: var(--navy); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.12em; }
+.flow-n { display: block; margin-bottom: 10px; color: var(--navy); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
 .flow h3 { margin-bottom: 8px; font-size: 1.16rem; font-weight: 600; }
 .flow p { color: var(--ink-2); }
 @media (max-width: 980px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .flow { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Level up: noticeable, never in the way ---------- */
-.levelup { position: fixed; left: 50%; top: 24px; z-index: 70; display: grid; justify-items: center; gap: 2px; padding: 16px 34px; border: 1.5px solid var(--navy); border-radius: 12px; background: var(--card); box-shadow: 0 18px 40px rgba(17, 24, 39, 0.16); transform: translate(-50%, -16px); opacity: 0; pointer-events: none; }
-.levelup.is-on { animation: pop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.levelup-k { color: var(--navy); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
-.levelup-n { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
-@keyframes pop { 0% { opacity: 0; transform: translate(-50%, -16px) scale(0.94); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -10px) scale(0.98); } }
+.levelup { position: fixed; left: 50%; top: 24px; z-index: 70; display: grid; justify-items: center; gap: 2px; padding: 15px 32px; border: 1px solid var(--rule); border-radius: 12px; background: rgba(255, 255, 255, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 20px 44px rgba(17, 24, 39, 0.14); transform: translate(-50%, -14px); opacity: 0; pointer-events: none; }
+.levelup.is-on { animation: pop 2.1s var(--ease) forwards; }
+.levelup-k { color: var(--navy); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
+.levelup-n { font-size: clamp(1.4rem, 3.2vw, 1.95rem); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+@keyframes pop { 0% { opacity: 0; transform: translate(-50%, -14px) scale(0.96); } 10% { opacity: 1; transform: translate(-50%, 0) scale(1); } 82% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -8px) scale(0.99); } }
 
-/* XP bar pulses when it grows */
-.xp-fill.is-bump { animation: bump 0.7s ease; }
-@keyframes bump { 50% { box-shadow: 0 0 14px 2px rgba(30, 58, 138, 0.55); } }
-.hud-button.is-bump { animation: nudge 0.5s ease; }
-@keyframes nudge { 30% { transform: translateY(-4px); } 60% { transform: translateY(0); } }
+/* Progress responds the moment it changes */
+.xp-fill { transition: width var(--slow) var(--ease); }
+.xp-fill.is-bump { animation: bump 640ms var(--ease); }
+@keyframes bump { 45% { box-shadow: 0 0 12px 1px rgba(30, 58, 138, 0.5); } }
+.hud-button.is-bump { animation: nudge 460ms var(--ease); }
+@keyframes nudge { 35% { transform: translate3d(0, -3px, 0); } }
+
+/* Idle hint: one node signals that the map responds */
+.opmap .fn.is-hinted .fn-halo { stroke: #fff; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: ping 2s var(--ease) infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.85; } 70% { transform: scale(1.16); opacity: 0; } 100% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; filter: none; }
   .hl::after { animation: none; transform: scaleX(1); }
-  .map-card, .readout h3, .readout .ro-text, .readout dl, .levelup.is-on, .xp-fill.is-bump, .hud-button.is-bump { animation: none; }
+  .map-card, .readout h3, .readout .ro-text, .readout dl, .readout .step-n,
+  .work-grid.is-in .card, .guard-grid.is-in .card, .flow.is-in .card,
+  .levelup.is-on, .xp-fill.is-bump, .hud-button.is-bump, .opmap .fn.is-hinted .fn-halo { animation: none; }
   .levelup.is-on { opacity: 0; }
+  .opmap .fn:hover, .opmap .fn.is-active, .opmap .core-g:hover { transform: none; }
 }
 
-/* Idle hint: one node pulses to show the map responds */
-.opmap .fn.is-hinted .fn-halo { stroke: #fff; stroke-width: 2; animation: ping 1.8s ease-out infinite; }
-@keyframes ping { 0% { transform: scale(1); opacity: 0.9; } 70% { transform: scale(1.18); opacity: 0; } 100% { opacity: 0; } }
-.opmap .fn.is-hinted .fn-halo { transform-origin: center; transform-box: fill-box; }
+/* ==========================================================================
+   Craft pass: typography, depth, and the details that carry the page
+   ========================================================================== */
+
+/* Optical type: tighter at display sizes, roomier at reading sizes */
+.hero h1 { font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -0.032em; line-height: 1.04; }
+.section-head h2 { letter-spacing: -0.028em; line-height: 1.08; }
+.lead { font-size: 1.18rem; line-height: 1.52; color: var(--ink-2); }
+.eyebrow { font-variant-numeric: tabular-nums; }
+.card-label { letter-spacing: 0.01em; }
+.work-grid dt { font-size: 0.74rem; letter-spacing: 0.13em; }
+.hud-xp, .counter, .ch-progress { font-variant-numeric: tabular-nums; }
+
+/* Depth in the navy card: a light source, not a flat fill */
+.map-card { position: relative; overflow: hidden; background: radial-gradient(130% 100% at 50% 0%, #27479C 0%, var(--navy) 52%, #17306F 100%); }
+.map-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 20%, transparent 76%); mask-image: radial-gradient(ellipse at 50% 42%, #000 20%, transparent 76%); }
+.map-card > * { position: relative; }
+.contact-panel { background: radial-gradient(120% 120% at 8% 0%, #27479C 0%, var(--navy) 55%, #17306F 100%); }
+
+/* The map reacts to the cursor, a few pixels only */
+.opmap { transition: transform var(--base) var(--ease); }
+.map-card.is-tracking .opmap { transition: none; }
+
+/* Crisper hierarchy inside the map */
+.opmap .fn-node { stroke-width: 1.6; }
+.opmap .fn.is-active .fn-node, .opmap .fn.is-lit .fn-node { stroke-width: 3; }
+.opmap .core { stroke-width: 2.4; }
+.opmap .link-label { letter-spacing: 0.01em; }
+
+/* Focus: visible, and shaped like the thing it is on */
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 6px; }
+.map-card :focus-visible { outline-color: #fff; }
+.contact-panel :focus-visible { outline-color: #fff; }
+
+/* Header gains a hairline only once the page moves under it */
+.site-header { border-bottom-color: transparent; transition: border-color var(--base) var(--ease), background var(--base) var(--ease); }
+.site-header.is-stuck { border-bottom-color: var(--border); background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+/* Quiz: answers resolve rather than flash */
+.quiz-option { transition: transform var(--fast) var(--ease), border-color var(--base) var(--ease), background var(--base) var(--ease); }
+.quiz-option.is-correct { animation: confirm 520ms var(--ease); }
+@keyframes confirm { 40% { transform: translate3d(0, -2px, 0); } }
+.ch-score { animation: count 560ms var(--ease) backwards; }
+@keyframes count { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .opmap, .quiz-option.is-correct, .ch-score { transition: none; animation: none; }
+}
+
+/* Hero rule: a hairline that sits with the type, not under it */
+.hl::after { height: 1.5px; bottom: 0.1em; background: linear-gradient(90deg, var(--navy), rgba(30, 58, 138, 0.35)); border-radius: 2px; }
+
+/* Keep the toast clear of the progress badge */
+.toast { left: auto; right: 16px; bottom: 92px; transform: translate(0, 14px); max-width: min(92vw, 420px); }
+.toast.is-visible { transform: translate(0, 0); }
+@media (max-width: 720px) { .toast { left: 16px; right: 16px; max-width: none; } }
